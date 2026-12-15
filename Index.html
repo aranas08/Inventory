@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Facilities Inventory</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap"><h1>School Facilities Inventory</h1><p>Browse, search and manage every room and facility on campus.</p></div></header>
+<main class="wrap layout">
+  <aside class="side" aria-label="Features">
+    <button class="btn" id="add">Add facility</button>
+    <h2>Search and filter</h2>
+    <input id="q" type="search" placeholder="Search name, location or feature" aria-label="Search facilities">
+    <select id="cat" aria-label="Filter by category"></select>
+    <select id="st" aria-label="Filter by status"><option value="">All statuses</option><option>Available</option><option>In Use</option><option>Under Maintenance</option></select>
+    <h2>Summary</h2>
+    <section class="stats" id="stats" aria-live="polite"></section>
+  </aside>
+  <section class="grid" id="grid"></section>
+</main>
+
+<dialog id="form"><form method="dialog" id="f">
+  <div class="dh" id="ft">Add facility</div>
+  <div class="db">
+    <label>Facility name<input name="name" required maxlength="80"></label>
+    <div class="row">
+      <label>Category<input name="category" list="cats" placeholder="e.g. Laboratory"></label>
+      <label>Capacity (people)<input name="capacity" type="number" min="0" value="0"></label>
+    </div>
+    <label>Location<input name="location" placeholder="Building and room"></label>
+    <div class="row">
+      <label>Status<select name="status"><option>Available</option><option>In Use</option><option>Under Maintenance</option></select></label>
+      <label>Person in charge<input name="incharge"></label>
+    </div>
+    <label>Important features (separate with commas)<textarea name="features" rows="3"></textarea></label>
+    <datalist id="cats"></datalist>
+  </div>
+  <div class="df"><button type="button" class="btn alt" id="cancel">Cancel</button><button class="btn" type="submit">Save facility</button></div>
+</form></dialog>
+
+<dialog id="del"><div class="dh">Delete facility</div><div class="db" id="dmsg"></div>
+  <div class="df"><button class="btn alt" id="dno">Keep it</button><button class="btn del" id="dyes">Delete</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>

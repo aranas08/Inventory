@@ -1,0 +1,429 @@
+
+/* ========================================
+   ROOT VARIABLES
+======================================== */
+
+:root {
+  --navy: #0b2a5b;
+  --blue: #1565d8;
+  --sky: #e8f1fd;
+  --line: #cfe0f7;
+  --ink: #14213d;
+  --mute: #5a6b88;
+
+  --ok: #168a4a;
+  --use: #b86e00;
+  --bad: #c0392b;
+
+  --bg: #f3f8ff;
+  --r: 10px;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  padding: 28px 20px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+}
+
+header p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* ========================================
+   INPUTS AND FORM ELEMENTS
+======================================== */
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 3px solid #8db9f5;
+  outline-offset: 1px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--navy);
+}
+
+.btn.alt {
+  background: var(--sky);
+  color: var(--navy);
+}
+
+.btn.alt:hover {
+  background: var(--line);
+}
+
+.btn.del {
+  background: #fdecea;
+  color: var(--bad);
+}
+
+.btn.del:hover {
+  background: #f8d3cf;
+}
+
+.btn.sm {
+  padding: 6px 12px;
+  font-size: 0.88rem;
+}
+
+/* ========================================
+   DASHBOARD LAYOUT
+======================================== */
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  padding: 22px 0 40px;
+  align-items: start;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.side {
+  position: sticky;
+  top: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.side h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.side .btn {
+  width: 100%;
+}
+
+/* ========================================
+   STATISTICS CARDS
+======================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat {
+  background: var(--sky);
+  border: 1px solid var(--sky);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  box-shadow: none;
+}
+
+.stat b {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--blue);
+}
+
+.stat span {
+  color: var(--mute);
+  font-size: 0.8rem;
+}
+
+.stat:last-child {
+  grid-column: 1 / -1;
+}
+
+/* ========================================
+   FACILITY GRID
+======================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  padding-bottom: 0;
+}
+
+/* ========================================
+   FACILITY CARDS
+======================================== */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  border-top: 4px solid var(--blue);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+
+.meta {
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   FACILITY FEATURES
+======================================== */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  background: var(--sky);
+  color: var(--navy);
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+}
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+
+.Available {
+  background: #e3f6ec;
+  color: var(--ok);
+}
+
+.In-Use {
+  background: #fff1da;
+  color: var(--use);
+}
+
+.Under-Maintenance {
+  background: #fdecea;
+  color: var(--bad);
+}
+
+/* ========================================
+   CARD ACTIONS
+======================================== */
+
+.acts {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ========================================
+   EMPTY SEARCH RESULTS
+======================================== */
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--mute);
+  padding: 40px 0;
+}
+
+/* ========================================
+   MODAL / DIALOG
+======================================== */
+
+dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(560px, 94vw);
+  max-height: 92vh;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop {
+  background: rgba(11, 42, 91, 0.55);
+}
+
+.dh {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 20px;
+  font-weight: 600;
+}
+
+.db {
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+/* ========================================
+   FORM ROWS AND LABELS
+======================================== */
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.88rem;
+  color: var(--mute);
+  display: grid;
+  gap: 4px;
+}
+
+/* ========================================
+   DIALOG FOOTER
+======================================== */
+
+.df {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 20px 18px;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+======================================== */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+
+  background: var(--navy);
+  color: #fff;
+
+  padding: 10px 20px;
+  border-radius: 8px;
+
+  opacity: 0;
+  transition: opacity 0.25s;
+
+  pointer-events: none;
+  z-index: 9;
+}
+
+#toast.on {
+  opacity: 1;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+/* Tablets and smaller screens */
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+  }
+}
+
+/* Mobile phones */
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
